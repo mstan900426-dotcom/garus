@@ -1,24 +1,69 @@
 {
   "name": "Гарус",
   "short_name": "Гарус",
-  "description": "Учёт упражнений голосом",
+  "description": "Спорт и покупки голосом",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F4F3EF",
-  "theme_color": "#F4F3EF",
+  "background_color": "#070A0F",
+  "theme_color": "#070A0F",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
     {
       "name": "Записать голосом",
       "short_name": "Записать",
       "url": "./?voice=1",
-      "icons": [{ "src": "icon-mic-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icon-mic-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Надиктовать покупки",
+      "short_name": "Покупки: голос",
+      "url": "./?voice=shop",
+      "icons": [
+        {
+          "src": "icon-cart-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Список покупок",
+      "short_name": "Список",
+      "url": "./?view=shop",
+      "icons": [
+        {
+          "src": "icon-list-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

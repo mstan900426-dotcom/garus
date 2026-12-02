@@ -3,102 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4F3EF">
+<meta name="theme-color" content="#070A0F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <title>Гарус</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-  :root{--bg:#F4F3EF;--card:#FFFFFF;--ink:#1B1B1F;--muted:#5F5E66;--line:#E5E1D9;--accent:#E8590C;--accent-soft:#FDEBDD;--accent-ink:#9A3412;--track:#EEEAE3;--blue:#2563EB}
+  :root{--bg:#070A0F;--card:rgba(12,17,24,.82);--ink:#E6E9ED;--muted:#9AA4B0;--line:rgba(255,255,255,.1);--accent:#F2A33A;--accent2:#FFC46B;--accent-soft:rgba(242,163,58,.12);--accent-ink:#FFC46B;--track:rgba(255,255,255,.1);--blue:#7FB2E5;--ok:#6FD08C;--mono:'JetBrains Mono',ui-monospace,monospace;--head:'Exo 2',Roboto,sans-serif}
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;color:var(--ink);font-family:var(--head);-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg)}
+  .space{position:fixed;inset:0;z-index:-1;background:
+    radial-gradient(ellipse 70% 40% at 85% 12%,rgba(242,163,58,.16),transparent 70%),
+    radial-gradient(ellipse 60% 35% at 10% 80%,rgba(70,110,160,.2),transparent 70%),
+    radial-gradient(1px 1px at 8% 7%,#fff,transparent),radial-gradient(1px 1px at 54% 17%,#fff,transparent),
+    radial-gradient(1px 1px at 85% 36%,#cfd8e3,transparent),radial-gradient(1px 1px at 23% 50%,#fff,transparent),
+    radial-gradient(1px 1px at 67% 73%,#cfd8e3,transparent),radial-gradient(1px 1px at 38% 90%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 92% 62%,#fff,transparent),radial-gradient(1px 1px at 14% 28%,#cfd8e3,transparent),var(--bg)}
   button,input{font:inherit;color:inherit}
   button{cursor:pointer}
-  .app{max-width:480px;margin:0 auto;min-height:100vh;padding:18px 16px calc(110px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
-  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
-  .date{font-size:13px;color:var(--muted)}
-  h1{margin:2px 0 0;font-size:26px;font-weight:800;letter-spacing:-.01em}
-  h2{margin:0;font-size:16px;font-weight:700}
-  .streak{font-size:12px;color:var(--muted);text-align:right}
-  .streak b{display:block;font-size:16px;color:var(--accent-ink)}
-  .card{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
-  .row-head{display:flex;justify-content:space-between;align-items:baseline}
-  .small{font-size:12px;color:var(--muted)}
+  .app{max-width:480px;margin:0 auto;min-height:100vh;padding:16px 16px calc(110px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .emblem{width:40px;height:40px;margin:0 4px;border:1.5px solid var(--accent);transform:rotate(45deg);display:flex;align-items:center;justify-content:center;flex:none}
+  .emblem span{transform:rotate(-45deg);font-weight:800;font-size:18px;color:var(--accent)}
+  .date{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  h1{margin:0;font-size:26px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  h2{margin:0;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  h2::before{content:'// '}
+  .streak{font-family:var(--mono);font-size:10px;color:var(--muted);text-align:right;letter-spacing:.08em;text-transform:uppercase}
+  .streak b{display:block;font-size:15px;color:var(--accent2);font-family:var(--head);letter-spacing:.04em}
+  .card{background:var(--card);border:1px solid rgba(242,163,58,.32);padding:14px;display:flex;flex-direction:column;gap:12px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+  .card.cool{border-color:rgba(127,178,229,.3)}
+  .card.cool h2{color:var(--blue)}
+  .row-head{display:flex;justify-content:space-between;align-items:center}
+  .small{font-family:var(--mono);font-size:11px;color:var(--muted)}
   .ex{display:flex;align-items:center;gap:10px}
-  .ex-main{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
-  .ex-line{display:flex;justify-content:space-between;font-size:15px}
-  .ex-line span:last-child{color:var(--muted)}
-  .ex-line b{color:var(--ink)}
-  .bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
-  .bar i{display:block;height:8px;background:var(--accent);border-radius:4px;transition:width .3s}
-  .bar.done i{background:#15803D}
-  .plus{width:60px;height:46px;border:0;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);font-size:15px;font-weight:700}
-  .plus:active{transform:scale(.96)}
-  .say{display:flex;gap:8px}
-  .say input{flex:1;min-width:0;height:46px;border:1px solid #D6D2C9;border-radius:12px;padding:0 12px;background:var(--card);font-size:15px}
-  .say button{height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}
-  .status{font-size:12px;color:var(--muted);text-align:center;min-height:16px}
-  .status.warn{color:var(--accent-ink)}
-  nav.bottom{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+  .ex-main{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .ex-line{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+  .ex-line span:first-child{font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .ex-line span:last-child{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .ex-line b{color:var(--accent2);font-size:15px}
+  .bar{height:7px;background:var(--track);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%)}
+  .bar i{display:block;height:7px;background:var(--accent);transition:width .3s}
+  .bar.done i{background:var(--ok)}
+  .plus{width:60px;height:46px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent2);font-size:15px;font-weight:700;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+  .plus:active{background:rgba(242,163,58,.3)}
+  .say,.shop-add{display:flex;gap:8px}
+  .say input,.shop-add input{flex:1;min-width:0;height:48px;border:1px solid rgba(255,255,255,.2);padding:0 12px;background:rgba(5,8,12,.75);font-size:15px;outline:none}
+  .say input:focus,.shop-add input:focus{border-color:var(--accent)}
+  .say input::placeholder,.shop-add input::placeholder{color:#6B7480}
+  .say button,.shop-add button{height:48px;padding:0 14px;border:0;background:var(--accent);color:#120C04;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .shop-add button{width:52px;padding:0;font-size:24px}
+  .status{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center;min-height:16px;letter-spacing:.04em}
+  .status.warn{color:var(--accent2)}
+  .status::before{content:'> '}
+  nav.bottom{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(7,10,15,.95) 35%)}
   nav.bottom .in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px}
-  .navbtn{flex:1;height:48px;border:0;border-radius:14px;background:var(--card);font-size:14px;font-weight:600}
-  .navbtn.on{background:var(--ink);color:#fff}
-  .mic{width:72px;height:72px;border-radius:36px;border:0;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+  .navbtn{flex:1;height:46px;border:1px solid rgba(255,255,255,.22);background:rgba(5,8,12,.6);font-weight:700;letter-spacing:.1em;font-size:13px;text-transform:uppercase;color:#C9CFD6}
+  .navbtn.on{border-color:rgba(242,163,58,.6);background:var(--accent-soft);color:var(--accent2)}
+  .mic{width:72px;height:72px;border-radius:50%;border:1.5px solid var(--accent);background:radial-gradient(circle,rgba(242,163,58,.38),rgba(242,163,58,.06) 70%);box-shadow:0 0 24px rgba(242,163,58,.35);display:flex;align-items:center;justify-content:center;flex:none}
+  .mic svg{stroke:var(--accent2)}
   .hidden{display:none!important}
   /* голос */
-  .voice{position:fixed;inset:0;background:#1B1B1F;color:#F4F3EF;z-index:10;display:flex;flex-direction:column;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+  .voice{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;padding:18px 16px calc(20px + env(safe-area-inset-bottom));color:var(--ink);background:radial-gradient(ellipse 80% 45% at 50% 30%,rgba(242,163,58,.16),transparent 70%),#05080C}
   .voice .in{max-width:480px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;gap:16px}
-  .vtop{display:flex;justify-content:space-between;align-items:center}
-  .vtop button{background:none;border:0;color:#C9C8CF;font-size:15px;min-height:44px;padding:0}
-  .orb{align-self:center;margin-top:24px;width:132px;height:132px;border-radius:66px;background:#3B2417;display:flex;align-items:center;justify-content:center;border:0}
-  .orb span{width:94px;height:94px;border-radius:47px;background:var(--accent);display:flex;align-items:center;justify-content:center}
-  .listening .orb{animation:pulse 1.2s ease-in-out infinite}
-  @keyframes pulse{50%{transform:scale(1.08)}}
-  .heard{text-align:center;font-size:22px;font-weight:700;min-height:60px}
-  .result{background:#F4F3EF;color:var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
-  .result .big{font-size:20px;font-weight:800}
+  .vtop{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .vtop button{background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.08em;min-height:44px;padding:0;text-transform:uppercase}
+  #vState{color:var(--accent2)}
+  .orb{align-self:center;margin-top:16px;position:relative;width:200px;height:200px;border-radius:50%;border:1px dashed rgba(242,163,58,.45);background:none;display:flex;align-items:center;justify-content:center;padding:0}
+  .orb::before{content:'';position:absolute;inset:20px;border-radius:50%;border:1px solid rgba(242,163,58,.25)}
+  .orb::after{content:'';position:absolute;inset:-7px;background:
+    linear-gradient(var(--accent),var(--accent)) 50% 0/2px 16px no-repeat,linear-gradient(var(--accent),var(--accent)) 50% 100%/2px 16px no-repeat,
+    linear-gradient(var(--accent),var(--accent)) 0 50%/16px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 100% 50%/16px 2px no-repeat}
+  .orb span{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,rgba(242,163,58,.6),rgba(242,163,58,.1) 72%);box-shadow:0 0 40px rgba(242,163,58,.45);display:flex;align-items:center;justify-content:center}
+  .listening .orb{animation:spin 6s linear infinite}
+  .listening .orb span{animation:pulse 1.2s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{50%{transform:scale(1.1)}}
+  .heard{text-align:center;font-size:22px;font-weight:700;min-height:56px}
+  .result{background:rgba(12,17,24,.9);border:1px solid rgba(242,163,58,.45);padding:14px;display:flex;flex-direction:column;gap:8px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+  .result::before{content:'✓ ПРИНЯТО';font-family:var(--mono);font-size:11px;color:var(--ok);letter-spacing:.08em}
+  .result .big{font-size:20px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .result>div:not(.big):not(.rbtns):not(.added){font-family:var(--mono);font-size:13px;color:#C9CFD6}
+  .result.fail::before{content:'✕ НЕ РАСПОЗНАНО';color:var(--accent2)}
   .rbtns{display:flex;gap:10px;margin-top:4px}
-  .rbtns button{flex:1;height:46px;border-radius:12px;font-weight:600}
-  .ghost{border:1px solid #C9C6BE;background:#fff}
-  .solid{border:0;background:var(--ink);color:#fff}
+  .rbtns button{flex:1;height:46px;font-weight:800;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+  .ghost{border:1px solid rgba(255,255,255,.25);background:none;color:#C9CFD6}
+  .solid{border:0;background:var(--accent);color:#120C04}
   .hints{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
-  .hints div{background:#2A2B31;border-radius:12px;padding:10px;color:#C9C8CF}
-  .hints b{color:#FDBA74}
+  .hints div{border:1px solid rgba(255,255,255,.1);background:rgba(12,17,24,.7);padding:10px;color:var(--muted);font-family:var(--mono);font-size:11px;line-height:1.5}
+  .hints b{color:var(--accent2);font-family:var(--head);font-size:13px}
   /* неделя */
   .chips{display:flex;gap:6px;flex-wrap:wrap}
-  .chip{padding:7px 12px;border-radius:999px;border:0;background:var(--track);font-size:13px}
-  .chip.on{background:var(--ink);color:#fff}
+  .chip{padding:8px 12px;border:1px solid rgba(255,255,255,.2);background:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#C9CFD6}
+  .chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent2)}
   .chart{position:relative;height:150px;display:flex;align-items:flex-end;gap:10px;border-bottom:1px solid var(--line)}
   .chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px}
-  .chart .col em{font-style:normal;font-size:10px;color:var(--muted)}
-  .chart .col i{display:block;width:100%;background:#F7C9A8;border-radius:6px 6px 0 0;min-height:2px}
+  .chart .col em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .chart .col i{display:block;width:100%;background:rgba(127,178,229,.35);min-height:2px}
   .chart .col i.met{background:var(--accent)}
-  .gline{position:absolute;left:0;right:0;border-top:1px dashed var(--accent-ink)}
-  .gline span{position:absolute;right:0;top:-16px;font-size:11px;color:var(--accent-ink)}
-  .wdays{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;font-size:11px;color:var(--muted);text-align:center}
-  .goal{display:flex;justify-content:space-between;align-items:center;font-size:15px}
-  .goal input,.field input{width:84px;height:42px;border:1px solid #D6D2C9;border-radius:10px;padding:0 10px;text-align:right;background:#fff}
-  .log{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .gline{position:absolute;left:0;right:0;border-top:1px dashed var(--accent2)}
+  .gline span{position:absolute;left:0;top:-16px;font-family:var(--mono);font-size:10px;color:var(--accent2)}
+  .wdays{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;text-transform:uppercase}
+  #weekSum,#streakText{font-family:var(--mono);font-size:12px;color:#C9CFD6;line-height:1.5}
+  #weekSum b,#streakText b{color:var(--accent2)}
+  .goal{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .goal input,.field input{width:84px;height:42px;border:1px solid rgba(255,255,255,.2);padding:0 10px;text-align:right;background:rgba(5,8,12,.75);font-family:var(--mono);outline:none}
+  .goal input:focus,.field input:focus{border-color:var(--accent)}
+  .log{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .log b{color:var(--accent2)}
   .log:last-child{border-bottom:0}
-  .field{display:flex;flex-direction:column;gap:6px;font-size:14px}
-  .field input{width:100%;text-align:left}
-  .primary{height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}
+  .field{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .field input{width:100%;text-align:left;color:var(--ink)}
+  .primary{height:48px;border:0;background:var(--accent);color:#120C04;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
   .gear{background:none;border:0;padding:6px;margin:-6px}
-  .toast{position:fixed;left:16px;right:16px;bottom:calc(100px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;z-index:5}
-  .toast button{border:0;background:#3A3C42;color:#FDBA74;border-radius:10px;height:40px;padding:0 12px;font-weight:600;flex:none}
+  .gear svg{stroke:var(--muted)}
+  /* покупки */
+  .supply{cursor:pointer;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;width:100%;color:inherit}
+  .supply .what{font-size:15px;margin-top:4px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .supply .num{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--blue)}
+  .item{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:6px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:16px}
+  .item:last-child{border-bottom:0}
+  .item .box{width:24px;height:24px;flex:none;border:1.5px solid var(--blue);display:flex;align-items:center;justify-content:center;transform:rotate(45deg) scale(.82)}
+  .item .box svg{transform:rotate(-45deg)}
+  .item.bought{color:#6B7480}
+  .item.bought .name{text-decoration:line-through}
+  .item.bought .box{border-color:var(--ok);background:rgba(111,208,140,.2)}
+  .item.bought .box svg{stroke:var(--ok)}
+  .dictate{height:52px;border:1px solid rgba(127,178,229,.5);background:rgba(127,178,229,.1);color:var(--blue);font-weight:800;letter-spacing:.08em;font-size:13px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px}
+  .linkbtn{border:0;background:none;color:var(--accent2);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 0}
+  .badge{display:inline-block;min-width:20px;height:20px;line-height:20px;padding:0 6px;margin-left:6px;background:var(--blue);color:#05080C;font-family:var(--mono);font-size:11px}
+  .added{display:flex;flex-wrap:wrap;gap:6px}
+  .added span{padding:6px 10px;border:1px solid rgba(127,178,229,.4);color:var(--blue);font-size:14px}
+  /* история */
+  .hchart{position:relative;height:140px;display:flex;align-items:flex-end;gap:4px;border-bottom:1px solid var(--line)}
+  .hcol{flex:1;position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+  .hcol i{display:block;width:100%;background:rgba(127,178,229,.35);min-height:2px}
+  .hcol i.met{background:var(--accent)}
+  .hcol b{position:absolute;left:-2px;right:-2px;border-top:2px solid var(--accent2)}
+  .hlabels{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;line-height:1.4}
+  .hlabels b{color:var(--ink)!important}
+  .period{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .period:last-child{border-bottom:0}
+  .period b{color:var(--accent2)}
+  .period .r{text-align:right;white-space:nowrap;font-family:var(--mono);font-size:13px}
+  .toast{position:fixed;left:16px;right:16px;bottom:calc(100px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:rgba(12,17,24,.95);border:1px solid rgba(242,163,58,.45);padding:8px 8px 8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:13px;z-index:5}
+  .toast span::before{content:'> ПРИНЯТО · ';color:var(--ok)}
+  .toast button{border:1px solid rgba(255,255,255,.25);background:none;color:var(--accent2);height:40px;padding:0 12px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;flex:none}
 </style>
 </head>
 <body>
+<div class="space" aria-hidden="true"></div>
 <div class="app">
   <div class="top">
-    <div>
-      <div class="date" id="date"></div>
-      <h1 id="title">Гарус</h1>
+    <div class="brand">
+      <div class="emblem" aria-hidden="true"><span>Г</span></div>
+      <div>
+        <h1 id="title">Гарус</h1>
+        <div class="date" id="date"></div>
+      </div>
     </div>
     <div style="display:flex;align-items:flex-end;gap:14px">
       <div class="streak">Серия<b id="streak">—</b></div>
       <button class="gear" id="gearBtn" aria-label="Настройки">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5F5E66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9AA4B0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
       </button>
     </div>
   </div>
@@ -106,13 +177,37 @@
   <!-- ГЛАВНАЯ -->
   <section id="viewMain" style="display:flex;flex-direction:column;gap:12px">
     <div class="card">
-      <div class="row-head"><h2>Спорт сегодня</h2><span class="small">цель на день</span></div>
+      <div class="row-head"><h2>Физподготовка</h2><button class="linkbtn" id="toWeek">Неделя · цели →</button></div>
       <div id="exList" style="display:flex;flex-direction:column;gap:12px"></div>
     </div>
+    <button class="card cool supply" id="supply">
+      <div><h2>Снабжение</h2><div class="what" id="supplyWhat"></div></div>
+      <div class="num" id="supplyNum">00</div>
+    </button>
     <form class="say" id="sayForm" autocomplete="off">
-      <input id="sayInput" placeholder="отжимания 10, присед 20…" aria-label="Что записать">
-      <button type="submit">Записать</button>
+      <input id="sayInput" placeholder="отжимания 10 или купить хлеб" aria-label="Что записать">
+      <button type="submit">Ввод</button>
     </form>
+  </section>
+
+  <!-- ПОКУПКИ -->
+  <section id="viewShop" class="hidden" style="flex-direction:column;gap:12px">
+    <button class="dictate" id="shopDictate">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+      Надиктовать список
+    </button>
+    <form class="shop-add" id="shopForm" autocomplete="off">
+      <input id="shopInput" placeholder="Что купить" aria-label="Что купить">
+      <button type="submit" aria-label="Добавить">+</button>
+    </form>
+    <div class="card cool">
+      <div class="row-head"><h2>Купить</h2><span class="small" id="shopCount"></span></div>
+      <div id="shopList"></div>
+    </div>
+    <div class="card cool" id="boughtCard">
+      <div class="row-head"><h2>Куплено</h2><button class="linkbtn" id="shopClear">Очистить</button></div>
+      <div id="boughtList"></div>
+    </div>
   </section>
 
   <!-- НЕДЕЛЯ -->
@@ -123,6 +218,14 @@
       <div class="wdays" id="wdays"></div>
       <div style="font-size:14px" id="weekSum"></div>
     </div>
+    <div class="card" id="histCard">
+      <div class="row-head"><h2>12 недель</h2><span class="small" id="histEx"></span></div>
+      <div class="hchart" id="hchart"></div>
+      <div class="hlabels" id="hlabels"></div>
+      <div class="small">Столбик — в среднем за день, черта — цель в ту неделю, цифры — дней в цели из 7. Оранжевый — цель выполнена 4+ дня.</div>
+      <h2 style="margin-top:8px">Как менялась цель</h2>
+      <div id="periods"></div>
+    </div>
     <div class="card">
       <h2>Цели на день</h2>
       <div id="goalList" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -132,7 +235,7 @@
       <h2>Сегодня записано</h2>
       <div id="recent"></div>
     </div>
-    <div class="card" style="background:var(--accent-soft)">
+    <div class="card">
       <div style="font-size:14px;line-height:1.5" id="streakText"></div>
     </div>
   </section>
@@ -159,11 +262,11 @@
 
 <nav class="bottom">
   <div class="in">
-    <button class="navbtn on" id="navMain">Сегодня</button>
+    <button class="navbtn on" id="navMain">Спорт</button>
     <button class="mic" id="micBtn" aria-label="Сказать голосом">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFC46B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
     </button>
-    <button class="navbtn" id="navWeek">Неделя</button>
+    <button class="navbtn" id="navShop">Покупки<span class="badge hidden" id="shopBadge"></span></button>
   </div>
 </nav>
 
@@ -175,16 +278,11 @@
       <span style="font-size:13px;color:#C9C8CF" id="vState">Слушаю…</span>
     </div>
     <button class="orb" id="vOrb" aria-label="Говорить ещё раз">
-      <span><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span>
+      <span><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFC46B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span>
     </button>
     <div class="heard" id="vHeard"></div>
     <div class="result hidden" id="vResult"></div>
-    <div class="hints" id="vHints">
-      <div><b>отжимания 10</b><br>или «10 отжиманий»</div>
-      <div><b>присед 20 подтяг 5</b><br>можно несколько сразу</div>
-      <div><b>подтягивания пять</b><br>числа словами тоже</div>
-      <div><b>нажми на круг</b><br>чтобы сказать ещё раз</div>
-    </div>
+    <div class="hints" id="vHints"></div>
   </div>
 </div>
 
@@ -192,12 +290,13 @@
 (function () {
   'use strict';
   var APP_NAME = 'Гарус';
-  var LS = { cfg: 'garus_cfg', state: 'garus_state', queue: 'garus_queue' };
+  var LS = { cfg: 'garus_cfg', state: 'garus_state', queue: 'garus_queue', shopq: 'garus_shopq' };
 
   function load(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function uid() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
   function ymd(d) { var m = d.getMonth() + 1, day = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day; }
   function parseYmd(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
@@ -214,12 +313,14 @@
     for (var i = 6; i >= 0; i--) days.push(ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - i)));
     var week = {};
     DEFAULT_GOALS.forEach(function (g) { week[g.name] = [0, 0, 0, 0, 0, 0, 0]; });
-    return { today: days[6], days: days, goals: DEFAULT_GOALS, totals: {}, week: week, streak: 0, best: 0, recent: [] };
+    return { today: days[6], days: days, goals: DEFAULT_GOALS, totals: {}, week: week, streak: 0, best: 0, recent: [], shop: [] };
   }
 
   var cfg = load(LS.cfg, null);
   var state = load(LS.state, null) || emptyState();
+  if (!state.shop) state.shop = [];
   var queue = load(LS.queue, []);
+  var shopQueue = load(LS.shopq, []);
   var lastAdded = [];
   var view = 'main';
   var weekEx = null;
@@ -227,8 +328,9 @@
   var inFlight = [];
   var pendingUndo = [];
   var toastTimer = null;
+  var needResync = false;
 
-  /* ---------- новый день без связи: сдвигаем неделю ---------- */
+  /* ---------- новый день без связи ---------- */
   function rollDay() {
     var today = ymd(new Date());
     if (state.today === today) return;
@@ -255,7 +357,14 @@
     else state.recent = state.recent.filter(function (r) { return r.id !== it.id; });
   }
 
-  /* ---------- разбор фразы ---------- */
+  function applyShop(op) {
+    if (op.op === 'add') { if (!state.shop.some(function (x) { return x.id === op.id; })) state.shop.push({ id: op.id, name: op.name, bought: false }); }
+    else if (op.op === 'toggle') state.shop.forEach(function (x) { if (x.id === op.id) x.bought = !!op.bought; });
+    else if (op.op === 'remove') state.shop = state.shop.filter(function (x) { return x.id !== op.id; });
+    else if (op.op === 'clear') state.shop = state.shop.filter(function (x) { return !x.bought; });
+  }
+
+  /* ---------- разбор спорта ---------- */
   var NUM = { 'ноль': 0, 'один': 1, 'одна': 1, 'одно': 1, 'два': 2, 'две': 2, 'три': 3, 'четыре': 4, 'пять': 5, 'шесть': 6, 'семь': 7, 'восемь': 8, 'девять': 9, 'десять': 10,
     'одиннадцать': 11, 'двенадцать': 12, 'тринадцать': 13, 'четырнадцать': 14, 'пятнадцать': 15, 'шестнадцать': 16, 'семнадцать': 17, 'восемнадцать': 18, 'девятнадцать': 19,
     'двадцать': 20, 'тридцать': 30, 'сорок': 40, 'пятьдесят': 50, 'шестьдесят': 60, 'семьдесят': 70, 'восемьдесят': 80, 'девяносто': 90,
@@ -301,12 +410,30 @@
     return items.filter(function (x) { return x.count > 0; });
   }
 
-  /* ---------- запись и синхронизация ---------- */
+  /* ---------- разбор покупок ---------- */
+  var SHOP_TRIGGER = /^\s*(?:(?:добавь|добавить|запиши|записать)\s+)?(?:в\s+)?(?:покупки|покупка|список покупок|в список|список|купить|купи|куплю|надо купить|нужно купить)\s*[:,.-]?\s*/i;
+  var STOP = /^\s*(?:вс[её]|хватит|стоп|конец|готово|закончить|достаточно)[.!]?\s*$/i;
+
+  function splitShop(text) {
+    var t = String(text).replace(SHOP_TRIGGER, '');
+    return t.split(/\s*(?:[,;.]|\s+и\s+|\s+ещ[её]\s+|\s+плюс\s+|\s+потом\s+|\s+а также\s+)\s*/i)
+      .map(function (x) { return x.replace(/^(?:и|ещ[её]|плюс)\s+/i, '').trim(); })
+      .filter(function (x) { return x && !STOP.test(x); })
+      .map(function (x) { return x.charAt(0).toUpperCase() + x.slice(1); });
+  }
+
+  function route(text, mode) {
+    if (mode === 'shop') return { type: 'shop', names: splitShop(text) };
+    if (SHOP_TRIGGER.test(norm(text))) return { type: 'shop', names: splitShop(text) };
+    var items = parse(text);
+    if (items.length) return { type: 'sport', items: items };
+    return { type: 'none' };
+  }
+
+  /* ---------- запись ---------- */
   function add(items, text) {
     var now = new Date().toISOString();
-    var added = items.map(function (x, k) {
-      return { id: 'c' + Date.now().toString(36) + k + Math.random().toString(36).slice(2, 6), exercise: x.exercise, count: x.count, text: text || '', ts: now };
-    });
+    var added = items.map(function (x) { return { id: uid(), exercise: x.exercise, count: x.count, text: text || '', ts: now }; });
     added.forEach(function (it) { queue.push(it); applyLocal(it, 1); });
     lastAdded = added;
     save(LS.queue, queue); save(LS.state, state);
@@ -316,12 +443,25 @@
     return added;
   }
 
+  function shopOp(op) {
+    shopQueue.push(op); applyShop(op);
+    save(LS.shopq, shopQueue); save(LS.state, state);
+    render(); sync();
+  }
+
+  function shopAdd(names) {
+    var now = new Date().toISOString();
+    var ids = names.map(function (n) { var id = uid(); shopOp({ op: 'add', id: id, name: n, ts: now }); return id; });
+    if (navigator.vibrate) navigator.vibrate(30);
+    return ids;
+  }
+
   function undo() {
     if (!lastAdded.length) return;
     var ids = lastAdded.map(function (x) { return x.id; });
     lastAdded.forEach(function (it) { applyLocal(it, -1); });
     var inQueue = queue.filter(function (q) { return ids.indexOf(q.id) >= 0 && inFlight.indexOf(q.id) < 0; }).map(function (q) { return q.id; });
-    queue = queue.filter(function (q) { return ids.indexOf(q.id) < 0; });
+    queue = queue.filter(function (q) { return ids.indexOf(q.id) < 0 || inFlight.indexOf(q.id) >= 0; });
     var sent = ids.filter(function (id) { return inQueue.indexOf(id) < 0; });
     lastAdded = [];
     save(LS.queue, queue); save(LS.state, state); render();
@@ -340,21 +480,26 @@
   }
   function hideToast() { $('toast').classList.add('hidden'); }
 
+  /* ---------- связь с таблицей ---------- */
   function call(body) {
     if (!cfg || !cfg.url) return Promise.resolve(null);
     body.key = cfg.key;
     syncing = true; setStatus();
-    inFlight = body.action === 'add' ? body.items.map(function (x) { return x.id; }) : [];
+    var sentShop = body.action === 'sync' ? body.shop.length : 0;
+    inFlight = body.action === 'sync' ? body.items.map(function (x) { return x.id; }) : [];
     return fetch(cfg.url, { method: 'POST', body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         syncing = false;
         if (!res.ok) { setStatus(res.error || 'Ошибка таблицы', true); return null; }
-        var sentIds = body.action === 'add' ? body.items.map(function (x) { return x.id; }) : [];
+        if (!res.state || !res.state.shop) { setStatus('Обновите скрипт в Apps Script (нужна новая версия Code.gs)', true); return null; }
+        var sentIds = inFlight;
         queue = queue.filter(function (q) { return sentIds.indexOf(q.id) < 0; });
+        shopQueue = shopQueue.slice(sentShop);
         state = res.state;
         queue.forEach(function (it) { applyLocal(it, 1); });
-        save(LS.queue, queue); save(LS.state, state);
+        shopQueue.forEach(applyShop);
+        save(LS.queue, queue); save(LS.shopq, shopQueue); save(LS.state, state);
         render(); setStatus();
         return res;
       })
@@ -362,15 +507,14 @@
       .then(function (res) {
         inFlight = [];
         if (pendingUndo.length) { var u = pendingUndo; pendingUndo = []; call({ action: 'undo', ids: u }); }
-        else if (res && queue.length) setTimeout(sync, 300);
+        else if (res && (queue.length || shopQueue.length || needResync)) { needResync = false; setTimeout(sync, 300); }
         return res;
       });
   }
 
   function sync() {
-    if (syncing) return;
-    if (queue.length) call({ action: 'add', items: queue.slice() });
-    else call({ action: 'state' });
+    if (syncing) { needResync = true; return; }
+    call({ action: 'sync', items: queue.slice(), shop: shopQueue.slice() });
   }
 
   function setStatus(msg, warn) {
@@ -378,19 +522,21 @@
     if (msg) { el.textContent = msg; el.className = 'status' + (warn ? ' warn' : ''); return; }
     if (!cfg) { el.textContent = 'Не подключено к таблице — нажмите на шестерёнку'; el.className = 'status warn'; return; }
     if (syncing) { el.textContent = 'Синхронизация…'; el.className = 'status'; return; }
-    if (queue.length) { el.textContent = 'Нет связи — в очереди ' + queue.length + ', отправлю позже'; el.className = 'status warn'; return; }
+    var n = queue.length + shopQueue.length;
+    if (n) { el.textContent = 'Нет связи — в очереди ' + n + ', отправлю позже'; el.className = 'status warn'; return; }
     el.textContent = 'Всё сохранено в таблице'; el.className = 'status';
   }
 
   /* ---------- отрисовка ---------- */
   function goalOf(name) { for (var i = 0; i < state.goals.length; i++) if (state.goals[i].name === name) return state.goals[i]; return null; }
+  function plural(n, a, b, c) { n = Math.abs(n) % 100; var n1 = n % 10; if (n > 10 && n < 20) return c; if (n1 > 1 && n1 < 5) return b; if (n1 === 1) return a; return c; }
 
   function render() {
     rollDay();
-    $('title').textContent = APP_NAME;
+    $('title').textContent = view === 'shop' ? 'Снабжение' : APP_NAME;
     document.title = APP_NAME;
-    var d = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
-    $('date').textContent = d.charAt(0).toUpperCase() + d.slice(1);
+    var now = new Date();
+    $('date').textContent = now.toLocaleDateString('ru-RU', { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' · ' + now.toTimeString().slice(0, 5);
     $('streak').textContent = state.streak + ' ' + plural(state.streak, 'день', 'дня', 'дней');
 
     $('exList').innerHTML = state.goals.map(function (g, i) {
@@ -400,6 +546,22 @@
         '<div class="bar' + (g.goal && done >= g.goal ? ' done' : '') + '"><i style="width:' + pct + '%"></i></div></div>' +
         '<button class="plus" data-i="' + i + '" aria-label="' + esc(g.name) + ' плюс ' + g.step + '">+' + g.step + '</button></div>';
     }).join('');
+
+    var toBuy = state.shop.filter(function (x) { return !x.bought; });
+    var bought = state.shop.filter(function (x) { return x.bought; });
+    $('shopBadge').textContent = toBuy.length;
+    $('supplyNum').textContent = (toBuy.length < 10 ? '0' : '') + toBuy.length;
+    $('supplyWhat').textContent = toBuy.length ? toBuy.map(function (x) { return x.name; }).join(' · ') : 'Список пуст';
+    $('shopBadge').classList.toggle('hidden', !toBuy.length);
+    $('shopCount').textContent = toBuy.length ? toBuy.length + ' ' + plural(toBuy.length, 'позиция', 'позиции', 'позиций') : '';
+    function item(x) {
+      return '<button class="item' + (x.bought ? ' bought' : '') + '" data-id="' + esc(x.id) + '"><span class="box">' +
+        (x.bought ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>' : '') +
+        '</span><span class="name">' + esc(x.name) + '</span></button>';
+    }
+    $('shopList').innerHTML = toBuy.length ? toBuy.map(item).join('') : '<div class="small">Список пуст. Нажмите «Надиктовать список» или впишите товар.</div>';
+    $('boughtList').innerHTML = bought.map(item).join('');
+    $('boughtCard').style.display = bought.length ? 'flex' : 'none';
 
     if (view === 'week') renderWeek();
   }
@@ -412,77 +574,107 @@
     var g = goalOf(weekEx);
     var vals = (state.week[weekEx] || [0, 0, 0, 0, 0, 0, 0]);
     var max = Math.max(g ? g.goal : 0, Math.max.apply(null, vals), 1) * 1.1;
-    var html = vals.map(function (v) {
+    var html = vals.map(function (v, di) {
       var h = Math.round(v / max * 130);
-      return '<div class="col"><em>' + (v || '') + '</em><i class="' + (g && g.goal && v >= g.goal ? 'met' : '') + '" style="height:' + h + 'px"></i></div>';
+      var dg = state.weekGoals && state.weekGoals[weekEx] ? state.weekGoals[weekEx][di] : (g ? g.goal : 0);
+      return '<div class="col"><em>' + (v || '') + '</em><i class="' + (dg && v >= dg ? 'met' : '') + '" style="height:' + h + 'px"></i></div>';
     }).join('');
     if (g && g.goal) html += '<div class="gline" style="bottom:' + Math.round(g.goal / max * 130) + 'px"><span>цель ' + g.goal + '</span></div>';
     $('chart').innerHTML = html;
-    $('wdays').innerHTML = state.days.map(function (s, i) { return '<span' + (i === 6 ? ' style="font-weight:700;color:#1B1B1F"' : '') + '>' + WD[parseYmd(s).getDay()] + '</span>'; }).join('');
+    $('wdays').innerHTML = state.days.map(function (s, i) { return '<span' + (i === 6 ? ' style="font-weight:700;color:#FFC46B"' : '') + '>' + WD[parseYmd(s).getDay()] + '</span>'; }).join('');
     var sum = vals.reduce(function (a, b) { return a + b; }, 0);
-    var metDays = g && g.goal ? vals.filter(function (v) { return v >= g.goal; }).length : 0;
+    var metDays = vals.filter(function (v, i) { var dg = state.weekGoals && state.weekGoals[weekEx] ? state.weekGoals[weekEx][i] : (g ? g.goal : 0); return dg && v >= dg; }).length;
     $('weekSum').innerHTML = 'За 7 дней <b>' + sum + '</b> · цель выполнена <b>' + metDays + ' из 7</b> дней';
-
+    renderHist();
     $('goalList').innerHTML = state.goals.map(function (x) {
       return '<label class="goal">' + esc(x.name) + ' <input type="number" inputmode="numeric" min="0" value="' + x.goal + '" data-goal="' + esc(x.name) + '"></label>';
     }).join('');
-
     var rec = state.recent.slice().reverse();
     $('recent').innerHTML = rec.length ? rec.map(function (r) {
       return '<div class="log"><span>' + esc(r.time) + ' · ' + esc(r.exercise) + '</span><b>' + r.count + '</b></div>';
     }).join('') : '<div class="small">Пока ничего</div>';
-
     $('streakText').innerHTML = '<b>Серия ' + state.streak + ' ' + plural(state.streak, 'день', 'дня', 'дней') + '</b> — дни подряд, когда закрыта хотя бы одна цель. Лучшая серия: ' + state.best + ' ' + plural(state.best, 'день', 'дня', 'дней') + '.';
   }
 
-  function plural(n, a, b, c) { n = Math.abs(n) % 100; var n1 = n % 10; if (n > 10 && n < 20) return c; if (n1 > 1 && n1 < 5) return b; if (n1 === 1) return a; return c; }
+  var MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  function dshort(s) { var d = parseYmd(s); return d.getDate() + ' ' + MON[d.getMonth()]; }
+
+  function renderHist() {
+    var h = state.hist;
+    if (!h || !h.totals[weekEx]) { $('histCard').style.display = 'none'; return; }
+    $('histCard').style.display = 'flex';
+    $('histEx').textContent = weekEx;
+    var tot = h.totals[weekEx], gl = h.goals[weekEx], weeks = [];
+    for (var w = 0; w < 12; w++) {
+      var a = w * 7, sum = 0, met = 0, any = false;
+      for (var i = a; i < a + 7; i++) { sum += tot[i]; if (tot[i]) any = true; if (gl[i] > 0 && tot[i] >= gl[i]) met++; }
+      weeks.push({ avg: Math.round(sum / 7), goal: gl[a + 6], met: met, start: h.days[a], any: any });
+    }
+    var max = Math.max.apply(null, weeks.map(function (x) { return Math.max(x.avg, x.any ? x.goal : 0); }).concat([1])) * 1.1;
+    $('hchart').innerHTML = weeks.map(function (x) {
+      return '<div class="hcol"><i class="' + (x.met >= 4 ? 'met' : '') + '" style="height:' + Math.round(x.avg / max * 130) + 'px"></i>' +
+        (x.goal && x.any ? '<b style="bottom:' + Math.round(x.goal / max * 130) + 'px"></b>' : '') + '</div>';
+    }).join('');
+    $('hlabels').innerHTML = weeks.map(function (x, i) {
+      return '<span><b>' + (x.any ? x.met + '/7' : '—') + '</b><br>' + (i % 4 === 0 || i === 11 ? dshort(x.start) : '&nbsp;') + '</span>';
+    }).join('');
+    var ps = (h.periods[weekEx] || []).slice().reverse();
+    $('periods').innerHTML = ps.length ? ps.map(function (p) {
+      var pct = p.days ? Math.round(p.met / p.days * 100) : 0;
+      var change = p.prev === null || p.prev === undefined ? 'первая цель' : (p.goal > p.prev ? 'повышена с ' : 'снижена с ') + p.prev;
+      return '<div class="period"><div><b>Цель ' + p.goal + '</b> <span class="small">· ' + change + '</span><br><span class="small">' +
+        dshort(p.from) + ' — ' + (p.to ? dshort(p.to) : 'сейчас') + ', ' + p.days + ' ' + plural(p.days, 'день', 'дня', 'дней') + '</span></div>' +
+        '<div class="r"><b>' + p.met + ' из ' + p.days + '</b><br><span class="small">в цели, ' + pct + '%</span></div></div>';
+    }).join('') : '<div class="small">Пока нет данных</div>';
+  }
 
   function show(v) {
     view = v;
-    $('viewMain').style.display = v === 'main' ? 'flex' : 'none';
-    $('viewWeek').style.display = v === 'week' ? 'flex' : 'none';
-    $('viewSettings').style.display = v === 'settings' ? 'flex' : 'none';
-    ['viewWeek', 'viewSettings'].forEach(function (id) { $(id).classList.remove('hidden'); });
-    $('navMain').classList.toggle('on', v === 'main');
-    $('navWeek').classList.toggle('on', v === 'week');
+    ['main', 'shop', 'week', 'settings'].forEach(function (k) {
+      var el = $('view' + k.charAt(0).toUpperCase() + k.slice(1));
+      el.classList.remove('hidden');
+      el.style.display = v === k ? 'flex' : 'none';
+    });
+    $('navMain').classList.toggle('on', v === 'main' || v === 'week');
+    $('navShop').classList.toggle('on', v === 'shop');
     if (v === 'settings') { $('cfgUrl').value = cfg ? cfg.url : ''; $('cfgKey').value = cfg ? cfg.key : ''; }
     render();
     window.scrollTo(0, 0);
   }
 
-  /* ---------- результат ---------- */
-  function resultHtml(added) {
-    var lines = added.map(function (it) {
-      var g = goalOf(it.exercise), done = state.totals[it.exercise] || 0;
-      var left = g && g.goal ? Math.max(0, g.goal - done) : 0;
-      return '<div class="big">' + esc(it.exercise) + ' +' + it.count + '</div>' +
-        '<div style="font-size:14px">Сегодня <b>' + done + (g && g.goal ? ' из ' + g.goal : '') + '</b>' + (g && g.goal ? (left ? ' — осталось ' + left : ' — цель выполнена') : '') + '</div>';
-    }).join('');
-    return lines + '<div class="rbtns"><button class="ghost" id="rUndo">Отменить</button><button class="solid" id="rDone">Готово</button></div>';
-  }
-
-  /* ---------- голос ---------- */
+  /* ---------- голосовой экран ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var rec = null;
+  var rec = null, vMode = 'auto', vOpen = false, vSession = [], vLast = null;
 
-  function openVoice() {
+  var HINTS = {
+    auto: '<div><b>отжимания 10</b><br>→ спорт</div><div><b>купить хлеб и молоко</b><br>→ покупки</div>' +
+          '<div><b>присед 20 подтяг 5</b><br>несколько сразу</div><div><b>нажмите на круг</b><br>сказать ещё раз</div>',
+    shop: '<div><b>молоко</b><br>говорите по одному</div><div><b>хлеб и сыр</b><br>или несколько через «и»</div>' +
+          '<div><b>всё</b><br>закончить список</div><div><b>пауза</b><br>тоже закончит</div>'
+  };
+
+  function openVoice(mode) {
+    vMode = mode || 'auto'; vOpen = true; vSession = []; vLast = null;
     $('voice').classList.remove('hidden');
     $('vResult').classList.add('hidden');
+    $('vHints').innerHTML = HINTS[vMode === 'shop' ? 'shop' : 'auto'];
     $('vHints').classList.remove('hidden');
-    $('vHeard').textContent = '';
+    $('vHeard').textContent = vMode === 'shop' ? 'Что купить?' : '';
     listen();
   }
 
   function closeVoice() {
+    vOpen = false;
     if (rec) try { rec.abort(); } catch (e) {}
     $('voice').classList.add('hidden');
     $('voice').classList.remove('listening');
+    if (vMode === 'shop' && view !== 'shop') show('shop');
   }
 
   function listen() {
     if (!SR) {
       $('vState').textContent = 'Голос недоступен в этом браузере';
-      $('vHeard').textContent = 'Используйте микрофон на клавиатуре в поле «Записать»';
+      $('vHeard').textContent = 'Используйте микрофон на клавиатуре';
       return;
     }
     if (rec) try { rec.abort(); } catch (e) {}
@@ -490,8 +682,8 @@
     rec.lang = 'ru-RU';
     rec.interimResults = true;
     rec.maxAlternatives = 1;
-    var finalText = '';
-    rec.onstart = function () { $('voice').classList.add('listening'); $('vState').textContent = 'Слушаю…'; };
+    var finalText = '', errored = false;
+    rec.onstart = function () { $('voice').classList.add('listening'); $('vState').textContent = vMode === 'shop' ? 'Слушаю список…' : 'Слушаю…'; };
     rec.onresult = function (e) {
       var interim = '';
       for (var i = e.resultIndex; i < e.results.length; i++) {
@@ -501,35 +693,80 @@
       $('vHeard').textContent = '«' + (finalText || interim) + '»';
     };
     rec.onerror = function (e) {
+      errored = true;
       $('voice').classList.remove('listening');
+      if (e.error === 'aborted') return;
+      if (e.error === 'no-speech' && vMode === 'shop' && vSession.length) { $('vState').textContent = 'Список записан'; $('vHeard').textContent = ''; return; }
       $('vState').textContent = e.error === 'not-allowed' ? 'Нет доступа к микрофону' : e.error === 'network' ? 'Нужен интернет для распознавания' : 'Не расслышал — нажмите на круг';
     };
     rec.onend = function () {
       $('voice').classList.remove('listening');
-      if (finalText) handleText(finalText, true);
-      else if ($('vState').textContent === 'Слушаю…') $('vState').textContent = 'Нажмите на круг, чтобы сказать';
+      if (finalText) handleVoice(finalText);
+      else if (!errored) $('vState').textContent = 'Нажмите на круг, чтобы сказать';
     };
     try { rec.start(); } catch (e) { $('vState').textContent = 'Нажмите на круг, чтобы сказать'; }
   }
 
-  function handleText(text, fromVoice) {
-    var items = parse(text);
-    if (!items.length) {
-      if (fromVoice) { $('vState').textContent = 'Не понял, что записать'; $('vHeard').textContent = '«' + text + '» — скажите, например, «отжимания 10»'; }
-      else setStatus('Не понял «' + text + '». Пример: отжимания 10', true);
-      return false;
+  function resultButtons() {
+    return '<div class="rbtns"><button class="ghost" id="rUndo">Отменить</button><button class="solid" id="rDone">Готово</button></div>';
+  }
+  function bindResult(onUndo) {
+    $('rUndo').onclick = onUndo;
+    $('rDone').onclick = closeVoice;
+  }
+
+  function handleVoice(text) {
+    if (vMode === 'shop' && STOP.test(text)) { $('vState').textContent = 'Список записан'; $('vHeard').textContent = ''; return; }
+    var r = route(text, vMode);
+    var box = $('vResult');
+
+    if (r.type === 'shop' && r.names.length) {
+      box.classList.remove('fail');
+      var ids = shopAdd(r.names);
+      vLast = ids;
+      r.names.forEach(function (n, i) { vSession.push({ id: ids[i], name: n }); });
+      $('vHints').classList.add('hidden');
+      box.innerHTML = '<div class="small">Добавлено в снабжение</div><div class="added">' +
+        vSession.map(function (x) { return '<span>' + esc(x.name) + '</span>'; }).join('') + '</div>' + resultButtons();
+      box.classList.remove('hidden');
+      bindResult(function () {
+        (vLast || []).forEach(function (id) { shopOp({ op: 'remove', id: id }); });
+        vSession = vSession.filter(function (x) { return (vLast || []).indexOf(x.id) < 0; });
+        vLast = null;
+        if (!vSession.length) closeVoice();
+        else { box.querySelector('.added').innerHTML = vSession.map(function (x) { return '<span>' + esc(x.name) + '</span>'; }).join(''); }
+      });
+      if (vMode === 'shop') {
+        $('vState').textContent = 'Записал. Следующее?';
+        setTimeout(function () { if (vOpen) listen(); }, 400);
+      } else $('vState').textContent = 'Записал';
+      return;
     }
-    var added = add(items, text);
-    if (fromVoice) {
+
+    if (r.type === 'sport') {
+      box.classList.remove('fail');
+      var added = add(r.items, text);
       $('vState').textContent = 'Записал';
       $('vHints').classList.add('hidden');
-      var box = $('vResult');
-      box.innerHTML = resultHtml(added);
+      box.innerHTML = added.map(function (it) {
+        var g = goalOf(it.exercise), done = state.totals[it.exercise] || 0;
+        var left = g && g.goal ? Math.max(0, g.goal - done) : 0;
+        return '<div class="big">' + esc(it.exercise) + ' +' + it.count + '</div>' +
+          '<div style="font-size:14px">Сегодня <b>' + done + (g && g.goal ? ' из ' + g.goal : '') + '</b>' + (g && g.goal ? (left ? ' — осталось ' + left : ' — цель выполнена') : '') + '</div>';
+      }).join('') + resultButtons();
       box.classList.remove('hidden');
-      $('rUndo').onclick = function () { undo(); closeVoice(); };
-      $('rDone').onclick = closeVoice;
+      bindResult(function () { undo(); closeVoice(); });
+      return;
     }
-    return true;
+
+    box.classList.add('fail');
+    $('vState').textContent = 'Не понял, что записать';
+    $('vHints').classList.add('hidden');
+    box.innerHTML = '<div style="font-size:15px">«' + esc(text) + '»</div><div class="small">Для спорта скажите, например, «отжимания 10».</div>' +
+      '<div class="rbtns"><button class="ghost" id="rAgain">Сказать ещё раз</button><button class="solid" id="rToShop">В покупки</button></div>';
+    box.classList.remove('hidden');
+    $('rAgain').onclick = function () { box.classList.add('hidden'); listen(); };
+    $('rToShop').onclick = function () { vMode = 'shop'; handleVoice(text); vMode = 'auto'; };
   }
 
   /* ---------- события ---------- */
@@ -542,12 +779,30 @@
   $('sayForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var t = $('sayInput').value.trim(); if (!t) return;
-    if (handleText(t, false)) {
-      $('sayInput').value = '';
-      $('sayInput').blur();
-      toast(lastAdded.map(function (x) { return x.exercise + ' +' + x.count; }).join(', '));
-    }
+    var r = route(t, 'auto');
+    if (r.type === 'sport') { add(r.items, t); toast(lastAdded.map(function (x) { return x.exercise + ' +' + x.count; }).join(', ')); }
+    else if (r.type === 'shop' && r.names.length) { shopAdd(r.names); setStatus('В покупки: ' + r.names.join(', ')); }
+    else { setStatus('Не понял «' + t + '». Пример: отжимания 10 или купить хлеб', true); return; }
+    $('sayInput').value = ''; $('sayInput').blur();
   });
+  $('shopForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var names = splitShop($('shopInput').value);
+    if (!names.length) return;
+    shopAdd(names);
+    $('shopInput').value = '';
+  });
+  function onItem(e) {
+    var b = e.target.closest('.item'); if (!b) return;
+    var id = b.getAttribute('data-id');
+    var it = state.shop.filter(function (x) { return x.id === id; })[0]; if (!it) return;
+    shopOp({ op: 'toggle', id: id, bought: !it.bought });
+    if (navigator.vibrate) navigator.vibrate(15);
+  }
+  $('shopList').addEventListener('click', onItem);
+  $('boughtList').addEventListener('click', onItem);
+  $('shopClear').onclick = function () { shopOp({ op: 'clear' }); };
+  $('shopDictate').onclick = function () { openVoice('shop'); };
   $('chips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; weekEx = b.getAttribute('data-ex'); renderWeek(); });
   $('goalList').addEventListener('change', function (e) {
     var inp = e.target.closest('input[data-goal]'); if (!inp) return;
@@ -557,30 +812,36 @@
     call({ action: 'goal', exercise: name, goal: val });
   });
   $('navMain').onclick = function () { show('main'); };
-  $('navWeek').onclick = function () { show('week'); };
+  $('navShop').onclick = function () { show('shop'); };
+  $('supply').onclick = function () { show('shop'); };
+  $('toWeek').onclick = function () { show('week'); };
   $('gearBtn').onclick = function () { show(view === 'settings' ? 'main' : 'settings'); };
-  $('micBtn').onclick = openVoice;
+  $('micBtn').onclick = function () { openVoice(view === 'shop' ? 'shop' : 'auto'); };
   $('toastUndo').onclick = undo;
   $('vClose').onclick = closeVoice;
-  $('vOrb').onclick = function () { $('vResult').classList.add('hidden'); $('vHints').classList.remove('hidden'); $('vHeard').textContent = ''; listen(); };
+  $('vOrb').onclick = function () { $('vResult').classList.toggle('hidden', !vSession.length || vMode !== 'shop'); $('vHeard').textContent = ''; listen(); };
   $('cfgSave').onclick = function () {
     var url = $('cfgUrl').value.trim(), key = $('cfgKey').value.trim();
     if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) { $('cfgMsg').textContent = 'Адрес должен начинаться с https://script.google.com/ и заканчиваться на /exec'; return; }
     cfg = { url: url, key: key }; save(LS.cfg, cfg);
     $('cfgMsg').textContent = 'Проверяю…';
-    call({ action: 'state' }).then(function (res) {
-      $('cfgMsg').textContent = res ? 'Готово, таблица подключена.' : 'Не получилось. Проверьте адрес, ключ и что развертывание доступно «Всем».';
+    call({ action: 'sync', items: queue.slice(), shop: shopQueue.slice() }).then(function (res) {
+      $('cfgMsg').textContent = res ? 'Готово, таблица подключена.' : 'Не получилось. Проверьте адрес, ключ, что развертывание доступно «Всем» и что скрипт обновлён.';
       if (res) setTimeout(function () { show('main'); }, 700);
     });
   };
   window.addEventListener('online', sync);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { render(); sync(); } });
 
-  /* ---------- старт ---------- */
-  show(cfg ? 'main' : 'settings');
+  /* ---------- старт: микрофон включается сразу, синхронизация потом ---------- */
+  var q = location.search;
+  if (!cfg) show('settings');
+  else if (/[?&](?:view|voice)=shop/.test(q)) show('shop');
+  else show('main');
+  if (cfg && /[?&]voice=shop/.test(q)) openVoice('shop');
+  else if (cfg && /[?&]voice=1/.test(q)) openVoice('auto');
   setStatus();
-  sync();
-  if (/[?&]voice=1/.test(location.search)) openVoice();
+  setTimeout(sync, 50);
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

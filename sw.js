@@ -1,5 +1,5 @@
 // Гарус: кэш оболочки приложения, чтобы оно открывалось без сети.
-const CACHE = 'garus-v1';
+const CACHE = 'garus-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
